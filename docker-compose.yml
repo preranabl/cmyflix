@@ -1,0 +1,24 @@
+services:
+  cmyflix:
+    build: .
+    container_name: cmyflix
+    ports:
+      - "8080:8080"
+    volumes:
+      - ":/media/movies:ro"
+      - ":/etc/cmyflix:ro"
+      - "./html:/app/html"
+    environment:
+      - TMDB_API_KEY=89a18162b400ba6a77a66c4c12d0087e
+    restart: unless-stopped
+    networks:
+      - cmyflix-network
+    command: >
+      bash -c "
+        /app/startup.sh --daemon &&
+        nginx -g 'daemon off;'
+      "
+
+networks:
+  cmyflix-network:
+    driver: bridge

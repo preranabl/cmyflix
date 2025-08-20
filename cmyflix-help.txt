@@ -1,0 +1,25 @@
+[0m[0mUsage: cmyflix [options]
+
+Options:
+  --conf path/to/file			specifies configuration file
+  --log  path/to/file			specify log file for all output
+  --html path/to/folder			specify path to html resources
+  --fix  "name"				run fix mode, requires a mode to be set (either -m/--movies or -t/--tvshows) and at least one fix mode option
+  		--id 	 12345		specifies new id for fix mode
+  		--name 	 "new name"	specifies new name for fix mode
+  		--poster path/to/file	specifies new poster for fix mode
+  		--titles		refreshes the episode titles
+  		--refresh		refresh info of "name", re-downloads poster if --poster "" is passed & refreshes episode names in TV shows if --titles is also passed
+  --version				print version
+  --gen-config				print default configuration to shell
+  --check-update			check if program update is available
+  -c, --clean				clean database, check if database entries correspond to existing files
+  -h, --help				prints this help screen
+  -m, --movies				run in movies mode
+  -q, --quiet				suppress shell output (-q suppress info & only prints warnings, -qq suppresses all output, except fatal errors, -qqq print nothing)
+  -t, --tvshows				run in tv-shows mode
+  -v, --verbose				enhance shell output
+  -D, --db				build database
+  -H, --html				build HTML files
+
+For documentation, see: https://github.com/farfalleflickan/cmyflix
